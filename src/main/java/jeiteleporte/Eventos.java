@@ -33,8 +33,12 @@ public final class Eventos {
 
     @SubscribeEvent
     public static void aCadaTique(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Retorno.tique();
         Painel p = Painel.em(Minecraft.getInstance().screen);
-        if (e.phase == TickEvent.Phase.END && p != null) {
+        if (p != null) {
             p.atualizar();
         }
     }

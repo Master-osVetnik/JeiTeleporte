@@ -1,6 +1,6 @@
 # JEI Teleporte
 
-Mod para Minecraft Forge 1.20.1 que põe, ao lado do [JEI](https://github.com/mezz/JustEnoughItems), um botão para se teleportar até outro jogador. Feito por [Master-osVetnik](https://github.com/Master-osVetnik).
+Mod para Minecraft Forge 1.20.1 que põe, ao lado do [JEI](https://github.com/mezz/JustEnoughItems), um botão para se teleportar para casa ou até outro jogador. Feito por [Master-osVetnik](https://github.com/Master-osVetnik).
 
 Foi pensado para mundos LAN entre amigos, em que todos podem usar trapaças.
 
@@ -9,11 +9,12 @@ Foi pensado para mundos LAN entre amigos, em que todos podem usar trapaças.
 - No inventário (sobrevivência ou criativo), mostra um botão com uma pérola do ender no canto inferior esquerdo, logo acima dos botões do JEI.
 - O botão abre a lista de quem está online, com a cabeça e o nome de cada um. A lista se atualiza quando alguém entra ou sai e tem páginas quando há muita gente.
 - Clicar em um jogador teleporta até ele, mesmo em outra dimensão, e fecha o inventário.
+- A primeira linha da lista, **Casa**, leva ao ponto de renascimento do próprio jogador: a última cama usada ou a âncora de renascimento, mesmo em outra dimensão. Quem ainda não tem cama vai ao ponto inicial do mundo, e uma mensagem avisa.
 - O JEI desvia seus itens para não ficar embaixo da lista.
 - Os textos estão em português e inglês.
 - Também responde a controle, com o [Controllable](https://github.com/MrCrayfish/Controllable) (opcional, testado na 0.21.9).
 
-O mod só envia o comando `/tp <nome>`, como se fosse digitado no chat. Quem decide se ele vale é o servidor. Sem permissão de operador (nível 2 ou mais), o botão nem aparece.
+O mod só envia comandos do próprio jogo (`/tp`, `/execute` e `/spreadplayers`), como se fossem digitados no chat. Para achar a casa, pede ao servidor os dados do próprio jogador, como faz o atalho F3+I. Quem decide se tudo isso vale é o servidor. Sem permissão de operador (nível 2 ou mais), o botão nem aparece.
 
 ## Requisitos
 
@@ -33,6 +34,9 @@ Se o mundo já foi aberto sem trapaças, é preciso sair dele e abrir de novo. E
 ## Problemas conhecidos
 
 - O teleporte é o do próprio jogo e não verifica o destino: ir até alguém que está voando pode terminar em queda.
+- **Casa** leva para cima da cama ou da âncora, não para o lado. Com teto muito baixo, o jogador chega rastejando.
+- Se a cama foi destruída, **Casa** ainda leva ao lugar onde ela estava, porque o jogo guarda esse ponto até a pessoa dormir em outra cama ou renascer.
+- Se o lugar da cama foi tapado por blocos, o jogador volta sozinho em menos de um segundo para onde estava, com um aviso, e pode perder um pouco de vida.
 - Em telas pequenas, com o livro de receitas aberto, a lista mostra só as cabeças. O nome aparece ao passar o cursor.
 - Com a lista aberta e muitos jogadores, o JEI pode mover os próprios favoritos para o lado.
 - O botão some junto com o JEI quando ele é escondido (Ctrl+O).

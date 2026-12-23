@@ -1,9 +1,16 @@
 {
-  "jeiteleporte.aba": "Teleport to a player",
+  "jeiteleporte.aba": "Teleport home or to a player",
   "jeiteleporte.aba.sem_espaco": "No room for the list: close the recipe book or lower the GUI scale",
   "jeiteleporte.titulo": "Teleport",
   "jeiteleporte.ninguem": "Nobody online",
   "jeiteleporte.ir": "Teleport to %s",
   "jeiteleporte.anterior": "Previous page",
-  "jeiteleporte.proxima": "Next page"
+  "jeiteleporte.proxima": "Next page",
+  "jeiteleporte.casa": "Home",
+  "jeiteleporte.casa.dica": "Go to the last bed you slept in. Without a bed, goes to the world spawn.",
+  "jeiteleporte.casa.esperando": "Searching...",
+  "jeiteleporte.casa.sem_resposta": "No reply",
+  "jeiteleporte.casa.sem_resposta.dica": "The server did not reply. Click to try again.",
+  "jeiteleporte.casa.sem_cama": "You have no bed yet: going to the world spawn.",
+  "jeiteleporte.casa.tapada": "Your bed's place is filled with blocks: you are back where you were."
 }

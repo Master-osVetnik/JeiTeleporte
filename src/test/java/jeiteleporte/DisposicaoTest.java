@@ -28,6 +28,7 @@ class DisposicaoTest {
                 assertTrue(d.painel().y() >= 28, "invade a troca de página dos favoritos");
                 assertTrue(d.aba().base() <= t[1] - 26, "invade os botões do JEI");
                 assertTrue(d.linhas() * d.paginas() >= n, "algum jogador ficou de fora");
+                assertFalse(d.casa().cruza(d.linha(0)));
                 assertTrue(d.linha(d.linhas() - 1).base() <= (d.paginas() > 1 ? d.anterior().y() : d.painel().base()));
             }
         }
@@ -47,6 +48,9 @@ class DisposicaoTest {
         assertNotNull(d.painel());
         assertFalse(d.painel().cruza(abas));
         assertTrue(d.paginas() > 1);
+        assertTrue(d.cabecalho() < Disposicao.CABECALHO, "devia abrir mão do título");
+        assertTrue(d.casa().y() >= d.painel().y() + Disposicao.BORDA);
+        assertTrue(d.linha(0).base() <= d.anterior().y());
     }
 
     @Test

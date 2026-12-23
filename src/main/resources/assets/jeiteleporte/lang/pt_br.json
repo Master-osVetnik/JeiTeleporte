@@ -1,9 +1,16 @@
 {
-  "jeiteleporte.aba": "Teleportar até um jogador",
+  "jeiteleporte.aba": "Teleportar para casa ou até um jogador",
   "jeiteleporte.aba.sem_espaco": "Sem espaço para a lista: feche o livro de receitas ou diminua a escala da interface",
   "jeiteleporte.titulo": "Teleportar",
   "jeiteleporte.ninguem": "Ninguém online",
   "jeiteleporte.ir": "Teleportar até %s",
   "jeiteleporte.anterior": "Página anterior",
-  "jeiteleporte.proxima": "Próxima página"
+  "jeiteleporte.proxima": "Próxima página",
+  "jeiteleporte.casa": "Casa",
+  "jeiteleporte.casa.dica": "Ir até a última cama em que você dormiu. Sem cama, vai ao ponto inicial do mundo.",
+  "jeiteleporte.casa.esperando": "Procurando...",
+  "jeiteleporte.casa.sem_resposta": "Sem resposta",
+  "jeiteleporte.casa.sem_resposta.dica": "O servidor não respondeu. Clique para tentar de novo.",
+  "jeiteleporte.casa.sem_cama": "Você ainda não tem cama: indo ao ponto inicial do mundo.",
+  "jeiteleporte.casa.tapada": "O lugar da sua cama está tapado por blocos: você voltou para onde estava."
 }

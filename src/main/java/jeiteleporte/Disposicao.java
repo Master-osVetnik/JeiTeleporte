@@ -8,13 +8,17 @@ import java.util.List;
  *
  * @param aba    botão que abre o painel, ou null se algo já ocupa o lugar
  * @param painel área do painel, ou null se não houver espaço
+ * @param cabecalho altura até a primeira linha; sem espaço para o título, é só a borda
+ * @param linhas linhas de jogadores por página, sem contar a da casa, que aparece em todas
  */
-record Disposicao(Ret aba, Ret painel, int linhas, int paginas) {
+record Disposicao(Ret aba, Ret painel, int cabecalho, int linhas, int paginas) {
     static final int MARGEM = 6;
     static final int LADO_ABA = 20;
     static final int ALTURA_LINHA = 20;
     static final int BORDA = 3;
     static final int CABECALHO = 14;
+    /** Separa a linha da casa das linhas de jogadores. */
+    static final int VAO = 2;
     static final int RODAPE = 16;
     static final int LARGURA_MAXIMA = 110;
     /** Só cabe a cabeça do jogador. */
@@ -30,23 +34,25 @@ record Disposicao(Ret aba, Ret painel, int linhas, int paginas) {
     static Disposicao calcular(int alturaTela, List<Ret> obstaculos, int jogadores) {
         Ret aba = new Ret(MARGEM, alturaTela - RODAPE_JEI - LADO_ABA, LADO_ABA, LADO_ABA);
         if (obstaculos.stream().anyMatch(aba::cruza)) {
-            return new Disposicao(null, null, 0, 1);
+            return new Disposicao(null, null, 0, 0, 1);
         }
         int base = aba.y() - FOLGA;
-        // Prefere mostrar mais linhas; reduz só se algo ao lado tirar a largura.
-        for (int linhas = Math.min(Math.max(jogadores, 1), MAXIMO_LINHAS); linhas >= 1; linhas--) {
+        // Prefere mostrar mais linhas; reduz só se algo ao lado tirar a largura. A última tentativa (0) é uma linha sem título.
+        for (int i = Math.min(Math.max(jogadores, 1), MAXIMO_LINHAS); i >= 0; i--) {
+            int linhas = Math.max(i, 1);
+            int cabecalho = i == 0 ? BORDA : CABECALHO;
             int paginas = Math.max(1, (jogadores + linhas - 1) / linhas);
-            int altura = CABECALHO + linhas * ALTURA_LINHA + BORDA + (paginas > 1 ? RODAPE : 0);
+            int altura = cabecalho + ALTURA_LINHA + VAO + linhas * ALTURA_LINHA + BORDA + (paginas > 1 ? RODAPE : 0);
             int topo = base - altura;
             if (topo < TOPO_JEI) {
                 continue;
             }
             int largura = larguraLivre(obstaculos, topo, base);
             if (largura >= LARGURA_MINIMA) {
-                return new Disposicao(aba, new Ret(MARGEM, topo, largura, altura), linhas, paginas);
+                return new Disposicao(aba, new Ret(MARGEM, topo, largura, altura), cabecalho, linhas, paginas);
             }
         }
-        return new Disposicao(aba, null, 0, 1);
+        return new Disposicao(aba, null, 0, 0, 1);
     }
 
     private static int larguraLivre(List<Ret> obstaculos, int topo, int base) {
@@ -63,9 +69,16 @@ record Disposicao(Ret aba, Ret painel, int linhas, int paginas) {
         return painel != null && painel.largura() < LARGURA_COM_NOME;
     }
 
+    Ret casa() {
+        return faixa(painel.y() + cabecalho);
+    }
+
     Ret linha(int i) {
-        return new Ret(painel.x() + BORDA, painel.y() + CABECALHO + i * ALTURA_LINHA,
-                painel.largura() - 2 * BORDA, ALTURA_LINHA);
+        return faixa(casa().base() + VAO + i * ALTURA_LINHA);
+    }
+
+    private Ret faixa(int y) {
+        return new Ret(painel.x() + BORDA, y, painel.largura() - 2 * BORDA, ALTURA_LINHA);
     }
 
     Ret anterior() {

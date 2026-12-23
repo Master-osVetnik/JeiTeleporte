@@ -1,22 +1,20 @@
 package jeiteleporte;
 
+import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
 
 /** Linha da lista: cabeça e nome de um jogador. */
-class BotaoJogador extends Button {
+class BotaoJogador extends BotaoLinha {
     private static final int CABECA = 12;
     private Jogadores.Jogador jogador;
 
-    BotaoJogador(java.util.function.Consumer<Jogadores.Jogador> aoClicar) {
-        super(0, 0, 0, Disposicao.ALTURA_LINHA, Component.empty(),
-                b -> aoClicar.accept(((BotaoJogador) b).jogador), DEFAULT_NARRATION);
+    BotaoJogador(Consumer<Jogadores.Jogador> aoClicar) {
+        super(b -> aoClicar.accept(((BotaoJogador) b).jogador));
     }
 
     void mostrar(Jogadores.Jogador novo) {
@@ -28,19 +26,11 @@ class BotaoJogador extends Button {
     }
 
     @Override
-    public void renderString(GuiGraphics g, Font fonte, int cor) {
-        int margem = (getHeight() - CABECA) / 2;
-        boolean comNome = getWidth() >= Disposicao.LARGURA_COM_NOME - 2 * Disposicao.BORDA;
-        int x = comNome ? getX() + margem : getX() + (getWidth() - CABECA) / 2;
+    void desenharIcone(GuiGraphics g, int x, int y) {
         var conexao = Minecraft.getInstance().getConnection();
         PlayerInfo info = conexao == null || jogador == null ? null : conexao.getPlayerInfo(jogador.id());
         if (info != null) {
-            PlayerFaceRenderer.draw(g, info.getSkinLocation(), x, getY() + margem, CABECA);
-        }
-        if (comNome) {
-            int inicio = x + CABECA + 4;
-            String nome = Painel.encurtar(fonte, getMessage().getString(), getX() + getWidth() - 4 - inicio);
-            g.drawString(fonte, nome, inicio, getY() + (getHeight() - 8) / 2, cor);
+            PlayerFaceRenderer.draw(g, info.getSkinLocation(), x + 2, y + 2, CABECA);
         }
     }
 }
