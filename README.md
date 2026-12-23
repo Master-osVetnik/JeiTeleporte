@@ -16,6 +16,13 @@ Foi pensado para mundos LAN entre amigos, em que todos podem usar trapaças.
 
 O mod só envia comandos do próprio jogo (`/tp`, `/execute` e `/spreadplayers`), como se fossem digitados no chat. Para achar a casa, pede ao servidor os dados do próprio jogador, como faz o atalho F3+I. Quem decide se tudo isso vale é o servidor. Sem permissão de operador (nível 2 ou mais), o botão nem aparece.
 
+## Como usar
+
+1. Abra o inventário e clique na pérola do ender, no canto inferior esquerdo.
+2. Clique em **Casa** ou no nome de um jogador.
+
+Se o botão não aparecer, falta permissão para usar comandos: veja [Como liberar no mundo LAN](#como-liberar-no-mundo-lan).
+
 ## Requisitos
 
 | Mod | Versão testada |
@@ -40,6 +47,12 @@ Se o mundo já foi aberto sem trapaças, é preciso sair dele e abrir de novo. E
 - Em telas pequenas, com o livro de receitas aberto, a lista mostra só as cabeças. O nome aparece ao passar o cursor.
 - Com a lista aberta e muitos jogadores, o JEI pode mover os próprios favoritos para o lado.
 - O botão some junto com o JEI quando ele é escondido (Ctrl+O).
+
+## Próximas etapas
+
+- [ ] Levar o mod para outras versões do Minecraft. Ainda não começou; as versões serão escolhidas depois.
+
+O que já se sabe sobre esse trabalho está em [PROXIMAS-ETAPAS.md](PROXIMAS-ETAPAS.md). O que mudou em cada versão está em [CHANGELOG.md](CHANGELOG.md).
 
 ## Compilar
 
