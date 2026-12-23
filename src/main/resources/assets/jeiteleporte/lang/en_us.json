@@ -1,0 +1,9 @@
+{
+  "jeiteleporte.aba": "Teleport to a player",
+  "jeiteleporte.aba.sem_espaco": "No room for the list: close the recipe book or lower the GUI scale",
+  "jeiteleporte.titulo": "Teleport",
+  "jeiteleporte.ninguem": "Nobody online",
+  "jeiteleporte.ir": "Teleport to %s",
+  "jeiteleporte.anterior": "Previous page",
+  "jeiteleporte.proxima": "Next page"
+}

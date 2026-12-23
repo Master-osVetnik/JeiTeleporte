@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="PolyForm Noncommercial 1.0.0"
+
+[[mods]]
+modId="jeiteleporte"
+version="1.0.0"
+displayName="JEI Teleporte"
+authors="Master-osVetnik"
+displayURL="https://github.com/Master-osVetnik/JeiTeleporte"
+description='''Botão ao lado do JEI que lista os jogadores online e teleporta até eles. Só no cliente; exige permissão de operador.'''
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.jeiteleporte]]
+modId="jei"
+mandatory=true
+versionRange="[15.20,16)"
+ordering="AFTER"
+side="CLIENT"

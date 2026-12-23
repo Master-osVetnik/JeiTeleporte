@@ -1,0 +1,54 @@
+# JEI Teleporte
+
+Mod para Minecraft Forge 1.20.1 que põe, ao lado do [JEI](https://github.com/mezz/JustEnoughItems), um botão para se teleportar até outro jogador. Feito por [Master-osVetnik](https://github.com/Master-osVetnik).
+
+Foi pensado para mundos LAN entre amigos, em que todos podem usar trapaças.
+
+## O que faz
+
+- No inventário (sobrevivência ou criativo), mostra um botão com uma pérola do ender no canto inferior esquerdo, logo acima dos botões do JEI.
+- O botão abre a lista de quem está online, com a cabeça e o nome de cada um. A lista se atualiza quando alguém entra ou sai e tem páginas quando há muita gente.
+- Clicar em um jogador teleporta até ele, mesmo em outra dimensão, e fecha o inventário.
+- O JEI desvia seus itens para não ficar embaixo da lista.
+- Os textos estão em português e inglês.
+- Também responde a controle, com o [Controllable](https://github.com/MrCrayfish/Controllable) (opcional, testado na 0.21.9).
+
+O mod só envia o comando `/tp <nome>`, como se fosse digitado no chat. Quem decide se ele vale é o servidor. Sem permissão de operador (nível 2 ou mais), o botão nem aparece.
+
+## Requisitos
+
+| Mod | Versão testada |
+|---|---|
+| Forge | 1.20.1-47.4.28 |
+| JEI | 15.20.0.130 |
+
+Só precisa ser instalado por quem quer usar o botão. O servidor, o anfitrião e os outros jogadores não precisam dele.
+
+## Como liberar no mundo LAN
+
+Ao abrir o mundo, o anfitrião deve escolher **Abrir em LAN** e marcar **Permitir trapaças: Sim**. Isso libera os comandos para todos que entrarem, não só o teleporte.
+
+Se o mundo já foi aberto sem trapaças, é preciso sair dele e abrir de novo. Em um servidor dedicado, use `/op <nome>`.
+
+## Problemas conhecidos
+
+- O teleporte é o do próprio jogo e não verifica o destino: ir até alguém que está voando pode terminar em queda.
+- Em telas pequenas, com o livro de receitas aberto, a lista mostra só as cabeças. O nome aparece ao passar o cursor.
+- Com a lista aberta e muitos jogadores, o JEI pode mover os próprios favoritos para o lado.
+- O botão some junto com o JEI quando ele é escondido (Ctrl+O).
+
+## Compilar
+
+Requer Java 17. Rode `./gradlew build`; a API do JEI é baixada do repositório oficial. O mod sai em `build/libs/`.
+
+## Licença
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). Em resumo:
+
+- **Pode:** usar, modificar e compartilhar, com ou sem mudanças, para fins não comerciais.
+- **Não pode:** vender ou usar comercialmente.
+- **Ao compartilhar:** inclua a licença e o aviso de copyright (`Required Notice`).
+
+O resumo é só um guia; o que vale é o texto da licença.
+
+Projeto não oficial, sem vínculo com os autores do JEI. Desenvolvido com o auxílio do Claude Code.

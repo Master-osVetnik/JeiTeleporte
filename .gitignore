@@ -1,0 +1,9 @@
+.gradle/
+build/
+run/
+.idea/
+.vscode/
+*.iml
+
+# O projeto não precisa de jars locais; nunca enviar mods de outros autores
+libs/
